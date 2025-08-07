@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enhanced Weather App</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="icon" type="image/png" href="favicon.png" />
+</head>
+
+<body class="m-0 p-3 bg-gray-100 min-h-screen">
+
+    <!-- Desktop Layout -->
+    <div
+        class="dekstopLayout bg-[#f3f4f6] border px-4 lg:px-[120px] pb-[10px] min-h-screen max-w-[1500px] m-auto hidden lg:block">
+        <div class="w-full py-10 bg-gradient-to-r from-cyan-400 to-blue-600 mt-[5%] rounded-lg">
+            <div class="max-w-lg mx-auto flex items-center space-x-3">
+                <input id="searchCityDesktop" type="text" placeholder="Enter City Name"
+                    class="flex-1 px-4 py-3 rounded-lg border border-gray-200 focus:outline-none" />
+
+                <button type="button" class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+                    id="searchBtnDesktop">
+                    Search
+                </button>
+            </div>
+        </div>
+
+        <div class="allDetailsDesktop hidden">
+            <div class="cityContainer flex flex-col items-center justify-center">
+                <div class="cityName mt-[26px]" id="cityDesktop">
+                    <h2 class="text-[30px] font-semibold leading-9">Dubai</h2>
+                </div>
+                <div id="cityCountryDesktop">
+                    <p class="text-[18px] leading-7 text-[#2a2a2a]">Dubai, United Arab Emirates</p>
+                </div>
+                <div id="dateTimeDesktop">
+                    <p class="text-[14px] leading-5 text-[#6a7280]">Local time: <span id="dateDesktop">2025-08-06</span>
+                        <span id="timeDesktop">18:51</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="weatherDetailsContainer mt-6 px-4 xl:px-[180px]">
+                <div
+                    class="temperatureContainer flex flex-row justify-between items-center bg-white p-6 rounded-md shadow-lg">
+                    <div class="weatherPictureContainer flex flex-row items-center gap-6">
+                        <div class="imageDesktop">
+                            <img src="https://cdn.weatherapi.com/weather/64x64/day/113.png" alt="Not Found">
+                        </div>
+                        <div class="tempDesktop">
+                            <div class="currentTemp flex flex-col items-start">
+                                <h2 class="text-4xl font-semibold">38.3°C</h2>
+                                <div class="feelsLikeTemp_c text-[18px] leading-7 text-[#595959]">
+                                    Feels like <span id="ftDesktop">40.3°C</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="weatherCondition">
+                        <div class="condition flex flex-col justify-end items-end">
+                            <div>
+                                <h2 class="text-xl conditionDesktop">Sunny</h2>
+                            </div>
+                            <div>
+                                <p class="tempFDesktop">100.9°F</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="firstDetailsContainer mt-6 flex flex-row justify-between space-x-4">
+                    <div
+                        class="Humidity bg-white p-4 rounded-md shadow-lg flex flex-col items-center w-full max-w-[400px] h-[200px] justify-center gap-2">
+                        <div class="image">
+                            <img src="https://cdn-icons-png.flaticon.com/128/13944/13944027.png" alt="Not Found"
+                                class="h-12">
+                        </div>
+                        <div class="humidity">
+                            <h2 class="text-[20px] leading-7 font-semibold">Humidity</h2>
+                        </div>
+                        <div class="humPercentageDesktop">
+                            <h2 class="text-[32px] leading-8 text-[#2463eb] font-semibold">40%</h2>
+                        </div>
+                    </div>
+
+                    <div
+                        class="windSpeed bg-white p-4 rounded-md shadow-lg flex flex-col items-center w-full max-w-[400px] h-[200px] justify-center gap-2">
+                        <div class="image">
+                            <img src="https://cdn-icons-png.flaticon.com/128/959/959711.png" alt="Not Found"
+                                class="h-12">
+                        </div>
+                        <div class="WindSpeed">
+                            <h2 class="text-[20px] leading-7 font-semibold">Wind Speed</h2>
+                        </div>
+                        <div class="windSpeedKMDesktop">
+                            <h2 class="text-[32px] leading-8 text-[#2463eb] font-semibold">15 km/h</h2>
+                        </div>
+                        <div class="windDirDesktop">
+                            <h2 class="text-[14px] leading-5 text-[#6a7280] font-semibold">NNE direction</h2>
+                        </div>
+                    </div>
+
+                    <div
+                        class="uvIndex bg-white p-4 rounded-md shadow-lg flex flex-col items-center w-full max-w-[400px] h-[200px] justify-center gap-2">
+                        <div class="image">
+                            <img src="https://cdn-icons-png.flaticon.com/128/5587/5587255.png" alt="Not Found"
+                                class="h-12">
+                        </div>
+                        <div class="uvi">
+                            <h2 class="text-[20px] leading-7 font-semibold">UV Index</h2>
+                        </div>
+                        <div class="uviPDesktop">
+                            <h2 class="text-[32px] leading-8 text-[#2463eb] font-semibold">0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="secondDetailsContainer mt-6 flex flex-row justify-between space-x-4">
+                    <div
+                        class="Pressure bg-white p-4 rounded-md shadow-lg flex flex-col items-center w-full max-w-[400px] h-[200px] justify-center gap-2">
+                        <div class="image">
+                            <img src="https://cdn-icons-png.flaticon.com/128/2930/2930091.png" alt="Not Found"
+                                class="h-12">
+                        </div>
+                        <div class="pressure">
+                            <h2 class="text-[20px] leading-7 font-semibold">Pressure</h2>
+                        </div>
+                        <div class="pressureMBDesktop">
+                            <h2 class="text-[32px] leading-8 text-[#2463eb] font-semibold">998 mb</h2>
+                        </div>
+                    </div>
+
+                    <div
+                        class="Visibilitty bg-white p-4 rounded-md shadow-lg flex flex-col items-center w-full max-w-[400px] h-[200px] justify-center gap-2">
+                        <div class="image">
+                            <img src="https://cdn-icons-png.flaticon.com/128/1146/1146733.png" alt="Not Found"
+                                class="h-12">
+                        </div>
+                        <div class="visibilityindex">
+                            <h2 class="text-[20px] leading-7 font-semibold">Visibility</h2>
+                        </div>
+                        <div class="visibilityindexkmDesktop">
+                            <h2 class="text-[32px] leading-8 text-[#2463eb] font-semibold">10 km</h2>
+                        </div>
+                    </div>
+
+                    <div
+                        class="CloudCover bg-white p-4 rounded-md shadow-lg flex flex-col items-center w-full max-w-[400px] h-[200px] justify-center gap-2">
+                        <div class="image">
+                            <img src="https://cdn-icons-png.flaticon.com/128/414/414927.png" alt="Not Found"
+                                class="h-12">
+                        </div>
+                        <div class="cloudCover">
+                            <h2 class="text-[20px] leading-7 font-semibold">Cloud Cover</h2>
+                        </div>
+                        <div class="cloudCoverperDesktop">
+                            <h2 class="text-[32px] leading-8 text-[#2463eb] font-semibold">0%</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tablet Layout -->
+    <div
+        class="tabletLayout bg-[#f3f4f6] border px-4 md:px-8 pb-[10px] min-h-screen max-w-[1500px] m-auto hidden md:block lg:hidden">
+        <div class="w-full py-8 bg-gradient-to-r from-cyan-400 to-blue-600 mt-[5%] rounded-md">
+            <div class="max-w-lg mx-auto flex items-center space-x-3">
+                <input id="searchCityTablet" type="text" placeholder="Enter City Name"
+                    class="flex-1 px-4 py-3 rounded-lg border border-gray-200 focus:outline-none" />
+
+                <button type="button" class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+                    id="searchBtnTablet">
+                    Search
+                </button>
+            </div>
+        </div>
+
+        <div class="allDetailsTablet hidden">
+            <div class="cityContainer flex flex-col items-center justify-center">
+                <div class="cityName mt-[26px]" id="cityTablet">
+                    <h2 class="text-[26px] md:text-[30px] font-semibold leading-9">Dubai</h2>
+                </div>
+                <div id="cityCountryTablet">
+                    <p class="text-[16px] md:text-[18px] leading-7 text-[#2a2a2a] text-center">Dubai, United Arab
+                        Emirates</p>
+                </div>
+                <div id="dateTimeTablet">
+                    <p class="text-[14px] leading-5 text-[#6a7280] text-center">Local time: <span
+                            id="dateTablet">2025-08-06</span>
+                        <span id="timeTablet">18:51</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="weatherDetailsContainer mt-6 px-4">
+                <div
+                    class="temperatureContainer flex flex-col md:flex-row justify-between items-center bg-white p-6 rounded-md shadow-lg gap-4">
+                    <div class="weatherPictureContainer flex flex-row items-center gap-6">
+                        <div class="imageTablet">
+                            <img src="https://cdn.weatherapi.com/weather/64x64/day/113.png" alt="Not Found">
+                        </div>
+                        <div class="tempTablet">
+                            <div class="currentTemp flex flex-col items-start">
+                                <h2 class="text-3xl md:text-4xl font-semibold">38.3°C</h2>
+                                <div class="feelsLikeTemp_c text-[16px] md:text-[18px] leading-7 text-[#595959]">
+                                    Feels like <span id="ftTablet">40.3°C</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="weatherCondition">
+                        <div class="condition flex flex-col justify-center md:justify-end items-center md:items-end">
+                            <div>
+                                <h2 class="text-lg md:text-xl conditionTablet">Sunny</h2>
+                            </div>
+                            <div>
+                                <p class="tempFTablet">100.9°F</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="firstDetailsContainer mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div
+                        class="Humidity bg-white p-4 rounded-md shadow-lg flex flex-col items-center h-[180px] justify-center gap-2">
+                        <div class="image">
+                            <img src="https://cdn-icons-png.flaticon.com/128/13944/13944027.png" alt="Not Found"
+                                class="h-10 md:h-12">
+                        </div>
+                        <div class="humidity">
+                            <h2 class="text-[18px] md:text-[20px] leading-7 font-semibold">Humidity</h2>
+                        </div>
+                        <div class="humPercentageTablet">
+                            <h2 class="text-[28px] md:text-[32px] leading-8 text-[#2463eb] font-semibold">40%</h2>
+                        </div>
+                    </div>
+
+                    <div
+                        class="windSpeed bg-white p-4 rounded-md shadow-lg flex flex-col items-center h-[180px] justify-center gap-2">
+                        <div class="image">
+                            <img src="https://cdn-icons-png.flaticon.com/128/959/959711.png" alt="Not Found"
+                                class="h-10 md:h-12">
+                        </div>
+                        <div class="WindSpeed">
+                            <h2 class="text-[18px] md:text-[20px] leading-7 font-semibold">Wind Speed</h2>
+                        </div>
+                        <div class="windSpeedKMTablet">
+                            <h2 class="text-[28px] md:text-[32px] leading-8 text-[#2463eb] font-semibold">15 km/h</h2>
+                        </div>
+                        <div class="windDirTablet">
+                            <h2 class="text-[12px] md:text-[14px] leading-5 text-[#6a7280] font-semibold">NNE direction
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div
+                        class="uvIndex bg-white p-4 rounded-md shadow-lg flex flex-col items-center h-[180px] justify-center gap-2">
+                        <div class="image">
+                            <img src="https://cdn-icons-png.flaticon.com/128/5587/5587255.png" alt="Not Found"
+                                class="h-10 md:h-12">
+                        </div>
+                        <div class="uvi">
+                            <h2 class="text-[18px] md:text-[20px] leading-7 font-semibold">UV Index</h2>
+                        </div>
+                        <div class="uviPTablet">
+                            <h2 class="text-[28px] md:text-[32px] leading-8 text-[#2463eb] font-semibold">0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="secondDetailsContainer mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div
+                        class="Pressure bg-white p-4 rounded-md shadow-lg flex flex-col items-center h-[180px] justify-center gap-2">
+                        <div class="image">
+                            <img src="https://cdn-icons-png.flaticon.com/128/2930/2930091.png" alt="Not Found"
+                                class="h-10 md:h-12">
+                        </div>
+                        <div class="pressure">
+                            <h2 class="text-[18px] md:text-[20px] leading-7 font-semibold">Pressure</h2>
+                        </div>
+                        <div class="pressureMBTablet">
+                            <h2 class="text-[28px] md:text-[32px] leading-8 text-[#2463eb] font-semibold">998 mb</h2>
+                        </div>
+                    </div>
+
+                    <div
+                        class="Visibilitty bg-white p-4 rounded-md shadow-lg flex flex-col items-center h-[180px] justify-center gap-2">
+                        <div class="image">
+                            <img src="https://cdn-icons-png.flaticon.com/128/1146/1146733.png" alt="Not Found"
+                                class="h-10 md:h-12">
+                        </div>
+                        <div class="visibilityindex">
+                            <h2 class="text-[18px] md:text-[20px] leading-7 font-semibold">Visibility</h2>
+                        </div>
+                        <div class="visibilityindexkmTablet">
+                            <h2 class="text-[28px] md:text-[32px] leading-8 text-[#2463eb] font-semibold">10 km</h2>
+                        </div>
+                    </div>
+
+                    <div
+                        class="CloudCover bg-white p-4 rounded-md shadow-lg flex flex-col items-center h-[180px] justify-center gap-2">
+                        <div class="image">
+                            <img src="https://cdn-icons-png.flaticon.com/128/414/414927.png" alt="Not Found"
+                                class="h-10 md:h-12">
+                        </div>
+                        <div class="cloudCover">
+                            <h2 class="text-[18px] md:text-[20px] leading-7 font-semibold">Cloud Cover</h2>
+                        </div>
+                        <div class="cloudCoverperTablet">
+                            <h2 class="text-[28px] md:text-[32px] leading-8 text-[#2463eb] font-semibold">0%</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Layout -->
+    <div class="mobileLayout bg-[#f3f4f6] border px-3 pb-[10px] min-h-screen max-w-[500px] m-auto block md:hidden">
+        <div class="w-full py-6 bg-gradient-to-r from-cyan-400 to-blue-600 mt-[5%] rounded-md">
+            <div class="max-w-full mx-auto flex flex-col space-y-3 px-4">
+                <input id="searchCityMobile" type="text" placeholder="Enter City Name"
+                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none" />
+
+                <button type="button"
+                    class="w-full px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+                    id="searchBtnMobile">
+                    Search
+                </button>
+            </div>
+        </div>
+
+        <div class="allDetailsMobile hidden">
+            <div class="cityContainer flex flex-col items-center justify-center">
+                <div class="cityName mt-[26px]" id="cityMobile">
+                    <h2 class="text-[24px] font-semibold leading-9 text-center">Dubai</h2>
+                </div>
+                <div id="cityCountryMobile">
+                    <p class="text-[16px] leading-7 text-[#2a2a2a] text-center">Dubai, United Arab Emirates</p>
+                </div>
+                <div id="dateTimeMobile">
+                    <p class="text-[14px] leading-5 text-[#6a7280] text-center">Local time: <span
+                            id="dateMobile">2025-08-06</span>
+                        <span id="timeMobile">18:51</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="weatherDetailsContainer mt-6 px-2">
+                <div class="temperatureContainer flex flex-col items-center bg-white p-6 rounded-md shadow-lg gap-4">
+                    <div class="weatherPictureContainer flex flex-col items-center gap-4">
+                        <div class="imageMobile">
+                            <img src="https://cdn.weatherapi.com/weather/64x64/day/113.png" alt="Not Found"
+                                class="w-16 h-16">
+                        </div>
+                        <div class="tempMobile text-center">
+                            <div class="currentTemp flex flex-col items-center">
+                                <h2 class="text-4xl font-semibold">38.3°C</h2>
+                                <div class="feelsLikeTemp_c text-[16px] leading-7 text-[#595959]">
+                                    Feels like <span id="ftMobile">40.3°C</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="weatherCondition">
+                        <div class="condition flex flex-col items-center">
+                            <div>
+                                <h2 class="text-xl conditionMobile">Sunny</h2>
+                            </div>
+                            <div>
+                                <p class="tempFMobile">100.9°F</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="firstDetailsContainer mt-6 grid grid-cols-1 gap-4">
+                    <div class="Humidity bg-white p-4 rounded-md shadow-lg flex flex-row items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="image">
+                                <img src="https://cdn-icons-png.flaticon.com/128/13944/13944027.png" alt="Not Found"
+                                    class="h-10">
+                            </div>
+                            <div class="humidity">
+                                <h2 class="text-[18px] leading-7 font-semibold">Humidity</h2>
+                            </div>
+                        </div>
+                        <div class="humPercentageMobile">
+                            <h2 class="text-[24px] leading-8 text-[#2463eb] font-semibold">40%</h2>
+                        </div>
+                    </div>
+
+                    <div class="windSpeed bg-white p-4 rounded-md shadow-lg flex flex-row items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="image">
+                                <img src="https://cdn-icons-png.flaticon.com/128/959/959711.png" alt="Not Found"
+                                    class="h-10">
+                            </div>
+                            <div class="WindSpeed">
+                                <h2 class="text-[18px] leading-7 font-semibold">Wind Speed</h2>
+                                <div class="windDirMobile">
+                                    <p class="text-[12px] leading-4 text-[#6a7280] font-semibold">NNE direction</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="windSpeedKMMobile">
+                            <h2 class="text-[24px] leading-8 text-[#2463eb] font-semibold">15 km/h</h2>
+                        </div>
+                    </div>
+
+                    <div class="uvIndex bg-white p-4 rounded-md shadow-lg flex flex-row items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="image">
+                                <img src="https://cdn-icons-png.flaticon.com/128/5587/5587255.png" alt="Not Found"
+                                    class="h-10">
+                            </div>
+                            <div class="uvi">
+                                <h2 class="text-[18px] leading-7 font-semibold">UV Index</h2>
+                            </div>
+                        </div>
+                        <div class="uviPMobile">
+                            <h2 class="text-[24px] leading-8 text-[#2463eb] font-semibold">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="Pressure bg-white p-4 rounded-md shadow-lg flex flex-row items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="image">
+                                <img src="https://cdn-icons-png.flaticon.com/128/2930/2930091.png" alt="Not Found"
+                                    class="h-10">
+                            </div>
+                            <div class="pressure">
+                                <h2 class="text-[18px] leading-7 font-semibold">Pressure</h2>
+                            </div>
+                        </div>
+                        <div class="pressureMBMobile">
+                            <h2 class="text-[24px] leading-8 text-[#2463eb] font-semibold">998 mb</h2>
+                        </div>
+                    </div>
+
+                    <div
+                        class="Visibilitty bg-white p-4 rounded-md shadow-lg flex flex-row items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="image">
+                                <img src="https://cdn-icons-png.flaticon.com/128/1146/1146733.png" alt="Not Found"
+                                    class="h-10">
+                            </div>
+                            <div class="visibilityindex">
+                                <h2 class="text-[18px] leading-7 font-semibold">Visibility</h2>
+                            </div>
+                        </div>
+                        <div class="visibilityindexkmMobile">
+                            <h2 class="text-[24px] leading-8 text-[#2463eb] font-semibold">10 km</h2>
+                        </div>
+                    </div>
+
+                    <div
+                        class="CloudCover bg-white p-4 rounded-md shadow-lg flex flex-row items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="image">
+                                <img src="https://cdn-icons-png.flaticon.com/128/414/414927.png" alt="Not Found"
+                                    class="h-10">
+                            </div>
+                            <div class="cloudCover">
+                                <h2 class="text-[18px] leading-7 font-semibold">Cloud Cover</h2>
+                            </div>
+                        </div>
+                        <div class="cloudCoverperMobile">
+                            <h2 class="text-[24px] leading-8 text-[#2463eb] font-semibold">0%</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const searchBtnDesktop = document.getElementById('searchBtnDesktop')
+            const searchBtnTablet = document.getElementById('searchBtnTablet')
+            const searchBtnMobile = document.getElementById('searchBtnMobile')
+
+            const allDetailsDesktop = document.querySelector(".allDetailsDesktop")
+            const allDetailsTablet = document.querySelector(".allDetailsTablet")
+            const allDetailsMobile = document.querySelector(".allDetailsMobile")
+
+            async function getWeatherDetails(layout) {
+                try {
+                    let cityInput
+
+                    if (layout === 'desktop') {
+                        cityInput = document.getElementById('searchCityDesktop').value.trim()
+                    } else if (layout === 'tablet') {
+                        cityInput = document.getElementById('searchCityTablet').value.trim()
+                    } else {
+                        cityInput = document.getElementById('searchCityMobile').value.trim()
+                    }
+
+                    if (cityInput === '') {
+                        alert("Please Enter The Cityname First")
+                        return
+                    }
+
+                    const apiUrl = `https://api.weatherapi.com/v1/current.json?key=280a0a168aeb4a3496f30316251307&q=${cityInput}`
+                    const response = await fetch(apiUrl)
+                    const data = await response.json()
+
+                    if (data.error && data.error.code === 1006) {
+                        alert("City Not Found")
+                        return
+                    }
+
+                    // Update content based on layout
+                    if (layout === 'desktop') {
+                        updateDesktopContent(data)
+                        allDetailsDesktop.style.display = "block"
+                    } else if (layout === 'tablet') {
+                        updateTabletContent(data)
+                        allDetailsTablet.style.display = "block"
+                    } else {
+                        updateMobileContent(data)
+                        allDetailsMobile.style.display = "block"
+                    }
+
+                } catch (err) {
+                    console.error(err)
+                    alert("Something went wrong. Please try again.")
+                }
+            }
+
+            function updateDesktopContent(data) {
+                document.getElementById('cityDesktop').innerHTML =
+                    `<h2 class="text-[30px] font-semibold leading-9">${data.location.name}</h2>`
+
+                document.getElementById('cityCountryDesktop').innerHTML =
+                    `<p class="text-[18px] leading-7 text-[#2a2a2a]">${data.location.name}, ${data.location.country}</p>`
+
+                const [date, time] = data.location.localtime.split(' ')
+                document.getElementById("dateDesktop").textContent = date
+                document.getElementById("timeDesktop").textContent = time
+
+                document.querySelector('.imageDesktop').innerHTML =
+                    `<img src="https:${data.current.condition.icon}" alt="${data.current.condition.text}">`
+
+                document.querySelector(".tempDesktop").innerHTML = `
+                    <div class="currentTemp flex flex-col items-start">
+                      <h2 class="text-4xl font-semibold">${data.current.temp_c}°C</h2>
+                      <div class="feelsLikeTemp_c text-[18px] leading-7 text-[#595959]">
+                        Feels like <span id="ftDesktop">${data.current.feelslike_c}°C</span>
+                      </div>
+                    </div>`
+
+                document.querySelector(".conditionDesktop").textContent = data.current.condition.text
+                document.querySelector(".tempFDesktop").textContent = `${data.current.temp_f}°F`
+
+                document.querySelector(".humPercentageDesktop").innerHTML =
+                    `<h2 class="text-[32px] leading-8 text-[#2463eb] font-semibold">${data.current.humidity}%</h2>`
+
+                document.querySelector(".windSpeedKMDesktop").innerHTML =
+                    `<h2 class="text-[32px] leading-8 text-[#2463eb] font-semibold">${data.current.wind_kph} km/h</h2>`
+
+                document.querySelector(".windDirDesktop").innerHTML =
+                    `<h2 class="text-[14px] leading-5 text-[#6a7280] font-semibold">${data.current.wind_dir} direction</h2>`
+
+                document.querySelector(".uviPDesktop").innerHTML =
+                    `<h2 class="text-[32px] leading-8 text-[#2463eb] font-semibold">${data.current.uv}</h2>`
+
+                document.querySelector(".pressureMBDesktop").innerHTML =
+                    `<h2 class="text-[32px] leading-8 text-[#2463eb] font-semibold">${data.current.pressure_mb} mb</h2>`
+
+                document.querySelector(".visibilityindexkmDesktop").innerHTML =
+                    `<h2 class="text-[32px] leading-8 text-[#2463eb] font-semibold">${data.current.vis_km} km</h2>`
+
+                document.querySelector(".cloudCoverperDesktop").innerHTML =
+                    `<h2 class="text-[32px] leading-8 text-[#2463eb] font-semibold">${data.current.cloud}%</h2>`
+            }
+
+            function updateTabletContent(data) {
+                document.getElementById('cityTablet').innerHTML =
+                    `<h2 class="text-[26px] md:text-[30px] font-semibold leading-9">${data.location.name}</h2>`
+
+                document.getElementById('cityCountryTablet').innerHTML =
+                    `<p class="text-[16px] md:text-[18px] leading-7 text-[#2a2a2a] text-center">${data.location.name}, ${data.location.country}</p>`
+
+                const [date, time] = data.location.localtime.split(' ')
+                document.getElementById("dateTablet").textContent = date
+                document.getElementById("timeTablet").textContent = time
+
+                document.querySelector('.imageTablet').innerHTML =
+                    `<img src="https:${data.current.condition.icon}" alt="${data.current.condition.text}">`
+
+                document.querySelector(".tempTablet").innerHTML = `
+                    <div class="currentTemp flex flex-col items-start">
+                      <h2 class="text-3xl md:text-4xl font-semibold">${data.current.temp_c}°C</h2>
+                      <div class="feelsLikeTemp_c text-[16px] md:text-[18px] leading-7 text-[#595959]">
+                        Feels like <span id="ftTablet">${data.current.feelslike_c}°C</span>
+                      </div>
+                    </div>`
+
+                document.querySelector(".conditionTablet").textContent = data.current.condition.text
+                document.querySelector(".tempFTablet").textContent = `${data.current.temp_f}°F`
+
+                document.querySelector(".humPercentageTablet").innerHTML =
+                    `<h2 class="text-[28px] md:text-[32px] leading-8 text-[#2463eb] font-semibold">${data.current.humidity}%</h2>`
+
+                document.querySelector(".windSpeedKMTablet").innerHTML =
+                    `<h2 class="text-[28px] md:text-[32px] leading-8 text-[#2463eb] font-semibold">${data.current.wind_kph} km/h</h2>`
+
+                document.querySelector(".windDirTablet").innerHTML =
+                    `<h2 class="text-[12px] md:text-[14px] leading-5 text-[#6a7280] font-semibold">${data.current.wind_dir} direction</h2>`
+
+                document.querySelector(".uviPTablet").innerHTML =
+                    `<h2 class="text-[28px] md:text-[32px] leading-8 text-[#2463eb] font-semibold">${data.current.uv}</h2>`
+
+                document.querySelector(".pressureMBTablet").innerHTML =
+                    `<h2 class="text-[28px] md:text-[32px] leading-8 text-[#2463eb] font-semibold">${data.current.pressure_mb} mb</h2>`
+
+                document.querySelector(".visibilityindexkmTablet").innerHTML =
+                    `<h2 class="text-[28px] md:text-[32px] leading-8 text-[#2463eb] font-semibold">${data.current.vis_km} km</h2>`
+
+                document.querySelector(".cloudCoverperTablet").innerHTML =
+                    `<h2 class="text-[28px] md:text-[32px] leading-8 text-[#2463eb] font-semibold">${data.current.cloud}%</h2>`
+            }
+
+            function updateMobileContent(data) {
+                document.getElementById('cityMobile').innerHTML =
+                    `<h2 class="text-[24px] font-semibold leading-9 text-center">${data.location.name}</h2>`
+
+                document.getElementById('cityCountryMobile').innerHTML =
+                    `<p class="text-[16px] leading-7 text-[#2a2a2a] text-center">${data.location.name}, ${data.location.country}</p>`
+
+                const [date, time] = data.location.localtime.split(' ')
+                document.getElementById("dateMobile").textContent = date
+                document.getElementById("timeMobile").textContent = time
+
+                document.querySelector('.imageMobile').innerHTML =
+                    `<img src="https:${data.current.condition.icon}" alt="${data.current.condition.text}" class="w-16 h-16">`
+
+                document.querySelector(".tempMobile").innerHTML = `
+                    <div class="currentTemp flex flex-col items-center">
+                      <h2 class="text-4xl font-semibold">${data.current.temp_c}°C</h2>
+                      <div class="feelsLikeTemp_c text-[16px] leading-7 text-[#595959]">
+                        Feels like <span id="ftMobile">${data.current.feelslike_c}°C</span>
+                      </div>
+                    </div>`
+
+                document.querySelector(".conditionMobile").textContent = data.current.condition.text
+                document.querySelector(".tempFMobile").textContent = `${data.current.temp_f}°F`
+
+                document.querySelector(".humPercentageMobile").innerHTML =
+                    `<h2 class="text-[24px] leading-8 text-[#2463eb] font-semibold">${data.current.humidity}%</h2>`
+
+                document.querySelector(".windSpeedKMMobile").innerHTML =
+                    `<h2 class="text-[24px] leading-8 text-[#2463eb] font-semibold">${data.current.wind_kph} km/h</h2>`
+
+                document.querySelector(".windDirMobile").innerHTML =
+                    `<p class="text-[12px] leading-4 text-[#6a7280] font-semibold">${data.current.wind_dir} direction</p>`
+
+                document.querySelector(".uviPMobile").innerHTML =
+                    `<h2 class="text-[24px] leading-8 text-[#2463eb] font-semibold">${data.current.uv}</h2>`
+
+                document.querySelector(".pressureMBMobile").innerHTML =
+                    `<h2 class="text-[24px] leading-8 text-[#2463eb] font-semibold">${data.current.pressure_mb} mb</h2>`
+
+                document.querySelector(".visibilityindexkmMobile").innerHTML =
+                    `<h2 class="text-[24px] leading-8 text-[#2463eb] font-semibold">${data.current.vis_km} km</h2>`
+
+                document.querySelector(".cloudCoverperMobile").innerHTML =
+                    `<h2 class="text-[24px] leading-8 text-[#2463eb] font-semibold">${data.current.cloud}%</h2>`
+            }
+
+            // Event listeners
+            searchBtnDesktop.addEventListener("click", () => getWeatherDetails('desktop'))
+            searchBtnTablet.addEventListener("click", () => getWeatherDetails('tablet'))
+            searchBtnMobile.addEventListener("click", () => getWeatherDetails('mobile'))
+
+            // Enter key support
+            document.getElementById('searchCityDesktop').addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    getWeatherDetails('desktop')
+                }
+            })
+
+            document.getElementById('searchCityTablet').addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    getWeatherDetails('tablet')
+                }
+            })
+
+            document.getElementById('searchCityMobile').addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    getWeatherDetails('mobile')
+                }
+            })
+        })
+    </script>
+</body>
+
+</html>
